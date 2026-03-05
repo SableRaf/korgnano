@@ -38,6 +38,11 @@ class Scene {
   void setData(byte[] data) {
     this.data = data;
   }
+
+  SceneChange setLedMode(boolean external) {
+    byte newVal = (byte)(external ? 0x01 : 0x00);
+    return writeToScene(2, newVal);
+  }
   
   void display() {
     System.out.println("Global midi channel: " + globalMidiChannel());
