@@ -46,10 +46,10 @@ void draw() {
   pulse.update();
   spin.update();
 
-  if (nano.record(1)) {
+  if (nano.rec(1)) {
     squares.draw();
   }
-  if (nano.record(2)) {
+  if (nano.rec(2)) {
     spiral.draw();
   }
 }

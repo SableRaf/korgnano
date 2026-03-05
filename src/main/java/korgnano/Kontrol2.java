@@ -85,7 +85,7 @@ public class Kontrol2 implements Receiver {
   private boolean fastForward;
   private boolean stop;
   private boolean play;
-  private boolean record;
+  private boolean rec;
 
   public int slider(int index) {
     return sliders[index-1];
@@ -99,7 +99,7 @@ public class Kontrol2 implements Receiver {
   public boolean mute(int index) {
     return muteButtons[index-1];
   }
-  public boolean record(int index) {
+  public boolean rec(int index) {
     return recordButtons[index-1];
   }
   public boolean prevTrack() { return this.prevTrack; }
@@ -112,7 +112,7 @@ public class Kontrol2 implements Receiver {
   public boolean fastForward() { return this.fastForward; }
   public boolean stop() { return this.stop; }
   public boolean play() { return this.play; }
-  public boolean record() { return this.record; }
+  public boolean rec() { return this.rec; }
 
   public void buttonMode(ButtonMode buttonMode) {
     soloMode(buttonMode);
@@ -155,14 +155,14 @@ public class Kontrol2 implements Receiver {
     fastForwardButtonMode(md);
     stopButtonMode(md);
     playButtonMode(md);
-    recordButtonMode(md);
+    recMode(md);
   }
   public void cycleButtonMode(ButtonMode md) { queueSceneChange(scene.cycle().setBehavior(md)); }
   public void rewindButtonMode(ButtonMode md) { queueSceneChange(scene.rewind().setBehavior(md)); }
   public void fastForwardButtonMode(ButtonMode md) { queueSceneChange(scene.fastForward().setBehavior(md)); }
   public void stopButtonMode(ButtonMode md) { queueSceneChange(scene.stop().setBehavior(md)); }
   public void playButtonMode(ButtonMode md) { queueSceneChange(scene.play().setBehavior(md)); }
-  public void recordButtonMode(ButtonMode md) { queueSceneChange(scene.record().setBehavior(md)); }
+  public void recMode(ButtonMode md) { queueSceneChange(scene.rec().setBehavior(md)); }
 
 
 
@@ -244,7 +244,7 @@ public class Kontrol2 implements Receiver {
       else if (channelId == 44) { fastForward = messageValue == 127; }
       else if (channelId == 42) { stop = messageValue == 127; }
       else if (channelId == 41) { play = messageValue == 127; }
-      else if (channelId == 45) { record = messageValue == 127; }
+      else if (channelId == 45) { rec = messageValue == 127; }
     }
     else {
       byte[] data = midiMessage.getMessage();

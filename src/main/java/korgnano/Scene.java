@@ -13,7 +13,7 @@ class Scene {
   TransportButton fastForward;
   TransportButton stop;
   TransportButton play;
-  TransportButton record;
+  TransportButton rec;
   
   Scene() {
     groups = new Group[8];
@@ -31,7 +31,7 @@ class Scene {
     fastForward = new TransportButton(7, "FastForward");
     stop = new TransportButton(8, "Stop");
     play = new TransportButton(9, "Play");
-    record = new TransportButton(10, "Record");
+    rec = new TransportButton(10, "Record");
   }
 
   // This should only be called once the Kontrol2 gets a scene-dump response.
@@ -61,7 +61,7 @@ class Scene {
     fastForward().display();
     stop().display();
     play().display();
-    record().display();
+    rec().display();
   }
   
   int globalMidiChannel() { return (int)p(0); }
@@ -82,14 +82,14 @@ class Scene {
     GradualControl knob;
     Button solo;
     Button mute;
-    Button record;
+    Button rec;
     Group(int groupNum) {
       this.groupNum = groupNum;
       slider = new GradualControl(1, "Slider");
       knob = new GradualControl(7, "Knob");
       solo = new Button(13, "Solo");
       mute = new Button(19, "Mute");
-      record = new Button(25, "Record");
+      rec = new Button(25, "Record");
     }
     
     void display() {
@@ -108,7 +108,7 @@ class Scene {
     GradualControl knob() { return knob; }
     Button soloButton() { return solo; }
     Button muteButton() { return mute; }
-    Button recordButton() { return record; }
+    Button recordButton() { return rec; }
     
     class GradualControl {
       int paramOffsetInGroup;
@@ -189,7 +189,7 @@ class Scene {
   TransportButton fastForward() { return fastForward; }
   TransportButton stop() { return stop; }
   TransportButton play() { return play; }
-  TransportButton record() { return record; }
+  TransportButton rec() { return rec; }
   
   class TransportButton {
     int paramOffset;

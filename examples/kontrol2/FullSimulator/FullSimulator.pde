@@ -30,23 +30,23 @@ void draw() {
     
     drawButton(k.solo(control), "[S]", -30, 175);
     drawButton(k.mute(control), "[M]", -30, 225);
-    drawButton(k.record(control), "[R]", -30, 275);
+    drawButton(k.rec(control),  "[R]", -30, 275);
     
     translate(117.0, 0);
   }
   popMatrix();
   
-  drawButton(k.prevTrack(),   "(‹)",     50, height-150);
-  drawButton(k.nextTrack(),   "(›)",    100, height-150);
+  drawButton(k.prevTrack(),   "(<)",     50, height-150);
+  drawButton(k.nextTrack(),   "(>)",    100, height-150);
   drawButton(k.setMarker(),   "(set)",  150, height-90);
-  drawButton(k.prevMarker(),  "(‹)",    200, height-90);
-  drawButton(k.nextMarker(),  "(›)",    250, height-90);
+  drawButton(k.prevMarker(),  "(<)",    200, height-90);
+  drawButton(k.nextMarker(),  "(>)",    250, height-90);
   drawButton(k.cycle(),       "(cycle)", 50, height-90);
-  drawButton(k.rewind(),      "[«]",     50, height-30);
-  drawButton(k.fastForward(), "[»]",    100, height-30);
-  drawButton(k.stop(),        "[■]",    150, height-30);
-  drawButton(k.play(),        "[›]",    200, height-30);
-  drawButton(k.record(),      "[•]",    250, height-30);
+  drawButton(k.rewind(),      "[<<]",    50, height-30);
+  drawButton(k.fastForward(), "[>>]",   100, height-30);
+  drawButton(k.stop(),        "[.]",    150, height-30);
+  drawButton(k.play(),        "[>]",    200, height-30);
+  drawButton(k.rec(),         "[o]",    250, height-30);
   
   fill(90);
   text("Track", 75, height-175);
